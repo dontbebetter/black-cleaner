@@ -26,7 +26,7 @@ Modern dark interface, does one job and does it well. **No ads, no bundled softw
 ## ✨ Features
 
 - **One-click junk scan & cleanup** — see how much you can free, then clean it.
-- **Deep Clean** — files locked by running apps are queued for removal on your next restart (as administrator), so you can truly clean *everything*.
+- **Deep Clean** — files locked by running apps are queued for removal on your next restart (as administrator), so they can be cleaned too.
 - **Wide coverage** — Windows temp, Update cache, crash dumps, thumbnails, Recycle Bin, Edge / Chrome / Brave caches, Discord, NVIDIA & DirectX shader caches, Steam, Epic, Spotify, Windows logs and memory dumps.
 - **Startup Manager** — enable / disable auto-start programs. Disabling is fully reversible (nothing is uninstalled).
 - **Honest reporting** — shows exactly what was freed, what will be removed on restart, and what is still in use.
@@ -38,7 +38,8 @@ Short answer: **yes — and you never have to take anyone's word for it.**
 
 - **100% open source.** Every single line of code is in this repository. Read it.
 - **No network, no telemetry, no ads.** Black Cleaner never phones home — there is no networking code in the project at all.
-- **It only deletes what you choose**, from known cache / temp folders. It never touches your documents, photos or personal files.
+- **It only deletes what you choose**, from known cache / temp folders. It does not search your documents or photos, and it never follows folder links out of a cache folder.
+- **Two things to know before you click Clean:** the *Recycle Bin* option empties it permanently, and the *Spotify Cache* option may remove songs you downloaded for offline listening. Untick them if you want to keep those.
 - **Build it yourself.** You don't have to trust any pre-built file — compile it from this source with the official .NET SDK (see below) and run your own build.
 
 > ℹ️ The ready-made `.exe` is **not code-signed** (signing certificates cost money). So Windows SmartScreen may show a *"Windows protected your PC / unknown publisher"* notice the first time you run it — click **More info → Run anyway**. This is completely normal for independent open-source apps. If you'd rather be 100% certain, just build it from source.
@@ -53,7 +54,7 @@ Short answer: **yes — and you never have to take anyone's word for it.**
 You need the free **[.NET 10 SDK](https://dotnet.microsoft.com/download)** for Windows.
 
 ```bash
-git clone https://github.com/NONAME/black-cleaner.git
+git clone https://github.com/dontbebetter/black-cleaner.git
 cd black-cleaner
 dotnet run -c Release
 ```
@@ -69,7 +70,7 @@ The finished app is `dist/BlackCleaner.exe`.
 ## 🧠 How it works
 
 - **UI** — C# + WPF (.NET 10), a custom dark theme, no third-party UI frameworks.
-- **Cleaning** — enumerates known cache / temp folders, reports their size, and deletes only the files you selected. Files held open by running programs can't be deleted while the PC is on, so (as administrator) Black Cleaner queues them for deletion on the next reboot via the Windows `MoveFileEx` API.
+- **Cleaning** — enumerates known cache / temp folders, reports their size, and deletes only the categories you selected. Files held open by running programs can't be deleted while those programs use them, so (as administrator) Black Cleaner queues them for deletion on the next reboot via the Windows `MoveFileEx` API.
 - **Startup Manager** — reads the standard `Run` registry keys (HKCU / HKLM) and the Startup folder; disabling an entry *moves* it into a Black Cleaner backup location instead of deleting it, so it is always reversible.
 
 ### Project layout

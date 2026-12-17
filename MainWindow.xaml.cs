@@ -27,7 +27,8 @@ public partial class MainWindow : Window
     private readonly StartupService _startup = new();
     public ObservableCollection<StartupItem> StartupItems { get; } = new();
     private bool _startupLoaded;
-    private bool _deepClean;
+    private const string DeepCleanArg = "--deepclean=";
+    private readonly bool _deepClean;
 
     // animated count-up value shown in the ring
     public static readonly DependencyProperty DisplayBytesProperty =
@@ -69,9 +70,15 @@ public partial class MainWindow : Window
             BtnAdmin.Visibility = Visibility.Collapsed;
         }
 
-        // Relaunched as admin for a full "deep clean"? Auto-run it after the first scan.
-        _deepClean = Environment.GetCommandLineArgs()
-            .Any(a => a.Equals("--deepclean", StringComparison.OrdinalIgnoreCase));
+        // Relaunched as admin for a deep clean? The argument lists the categories the user had selected.
+        var deepArg = Environment.GetCommandLineArgs()
+            .FirstOrDefault(a => a.StartsWith(DeepCleanArg, StringComparison.OrdinalIgnoreCase));
+        _deepClean = deepArg is not null;
+        if (deepArg is not null)
+        {
+            var ids = deepArg[DeepCleanArg.Length..].Split(',');
+            foreach (var c in Categories) c.IsSelected = ids.Contains(c.Id);
+        }
 
         Loaded += async (_, _) =>
         {
@@ -79,10 +86,7 @@ public partial class MainWindow : Window
             UpdateDisk();
             await ScanAsync();
             if (_deepClean)
-            {
-                foreach (var c in Categories) c.IsSelected = true;
                 await RunCleanAsync(confirm: false, offerElevate: false);
-            }
         };
     }
 
@@ -489,7 +493,7 @@ public partial class MainWindow : Window
             "Black Cleaner — Deep Clean", MessageBoxButton.YesNo, MessageBoxImage.Question);
 
         if (ans == MessageBoxResult.Yes)
-            RelaunchAsAdmin("--deepclean");
+            RelaunchAsAdmin(DeepCleanArg + string.Join(",", Categories.Where(c => c.IsSelected).Select(c => c.Id)));
     }
 
     // Shown by the elevated deep-clean pass after it finishes.

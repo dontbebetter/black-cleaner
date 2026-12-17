@@ -10,18 +10,19 @@ public sealed record CleanResult(
 
 public sealed class CleanerService
 {
-    // Robust walk: include hidden/system files, silently skip folders we can't open.
+    // Include hidden/system files, skip folders we can't open, and never follow junctions or
+    // symlinks: they can point outside the cache folder, at files that are not junk.
     private static readonly EnumerationOptions Walk = new()
     {
         RecurseSubdirectories = true,
         IgnoreInaccessible = true,
-        AttributesToSkip = 0,
+        AttributesToSkip = FileAttributes.ReparsePoint,
     };
     private static readonly EnumerationOptions TopOnly = new()
     {
         RecurseSubdirectories = false,
         IgnoreInaccessible = true,
-        AttributesToSkip = 0,
+        AttributesToSkip = FileAttributes.ReparsePoint,
     };
 
     // Single-file apps (including this one) extract native runtime libs to %TEMP%\.net while running.
@@ -200,7 +201,7 @@ public sealed class CleanerService
             {
                 Id = "spotify", Group = "Apps & Gaming", Glyph = "",
                 Name = "Spotify Cache",
-                Description = "Cached songs & data from Spotify",
+                Description = "Cached songs & data (offline downloads may need re-downloading)",
                 ResolvePaths = () => Exists(
                     Path.Combine(Local, "Spotify", "Storage"),
                     Path.Combine(Local, "Spotify", "Data"),

@@ -11,7 +11,7 @@
     <RootNamespace>BlackCleaner</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\appicon.ico</ApplicationIcon>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <Product>Black Cleaner</Product>
     <Company>Black — No Name</Company>
     <AssemblyTitle>Black Cleaner</AssemblyTitle>
