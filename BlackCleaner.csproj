@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>BlackCleaner</AssemblyName>
+    <RootNamespace>BlackCleaner</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\appicon.ico</ApplicationIcon>
+    <Version>1.1.0</Version>
+    <Product>Black Cleaner</Product>
+    <Company>Black — No Name</Company>
+    <AssemblyTitle>Black Cleaner</AssemblyTitle>
+  </PropertyGroup>
+
+  <!-- Logo + icon are embedded INTO the exe (true single-file). -->
+  <ItemGroup>
+    <Resource Include="Assets\logo.png" />
+    <Resource Include="Assets\appicon.ico" />
+    <!-- Other assets (README, user logo override) still ship next to the exe. -->
+    <None Include="Assets\**"
+          Exclude="Assets\logo.png;Assets\appicon.ico"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Single-file self-contained release:  dotnet publish -c Release -->
+  <!-- One .exe that runs on any Windows PC without installing .NET. -->
+  <PropertyGroup Condition="'$(Configuration)'=='Release'">
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+</Project>

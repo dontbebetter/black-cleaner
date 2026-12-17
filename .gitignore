@@ -1,0 +1,24 @@
+# ---- Build output (never upload binaries) ----
+bin/
+obj/
+dist/
+publish/
+out/
+
+# ---- Visual Studio / Rider ----
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.rsuser
+*.cache
+
+# ---- Logs & temp ----
+*.log
+*.tmp
+
+# ---- OS junk ----
+Thumbs.db
+desktop.ini
+.DS_Store
