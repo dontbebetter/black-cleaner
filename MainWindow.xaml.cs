@@ -444,7 +444,7 @@ public partial class MainWindow : Window
 
             AnimateRing(remaining > 0 ? 1 : 0);
             AnimateCountUp(remaining);
-            TxtTotalLabel.Text = remaining > 0 ? "in use" : "clean";
+            TxtTotalLabel.Text = remaining == 0 ? "clean" : remaining > r.InUseBytes ? "junk left" : "in use";
             TxtStatFiles.Text = $"{files:N0}";
             TxtStatCats.Text = $"{cats}";
             TxtHeadline.Text = $"{Format.Size(r.FreedBytes)} freed up";

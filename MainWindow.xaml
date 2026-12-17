@@ -183,7 +183,7 @@
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" FontSize="12"
                                        Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
-                            <TextBlock Text="Black Cleaner  v1.1" Foreground="{StaticResource Muted}"
+                            <TextBlock Text="Black Cleaner  v1.1.1" Foreground="{StaticResource Muted}"
                                        FontSize="11" Margin="7,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </StackPanel>
